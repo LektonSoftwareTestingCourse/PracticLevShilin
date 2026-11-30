@@ -119,4 +119,4 @@
 .\scripts\practice-5-mutations.ps1
 ```
 
-Для основного скрипта используется JDK 21 и Docker Compose. Прямой запуск Maven пишет отчёты в `services/api-tests/target/surefire-reports`. Скрипт сохраняет результаты в `services/api-tests/target/evidence`, журналы мутаций находятся в `services/api-tests/target/mutations`. GitHub Actions автоматически запускается в ветках `practice-5-*`, при изменениях в PR и вручную. 
+Для основного скрипта используется JDK 21 и Docker Compose. Прямой запуск Maven пишет отчёты в `services/api-tests/target/surefire-reports`. Скрипт сохраняет результаты в `services/api-tests/target/evidence`, журналы мутаций находятся в `services/api-tests/target/mutations`. GitHub Actions автоматически запускается в ветках `practice-5-*`, при изменениях в PR и вручную.
