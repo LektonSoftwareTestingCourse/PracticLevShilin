@@ -1,0 +1,3 @@
+CREATE SCHEMA cards;
+CREATE SCHEMA auth_service;
+CREATE SCHEMA logger;

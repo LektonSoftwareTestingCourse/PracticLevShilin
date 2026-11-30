@@ -1,0 +1,45 @@
+name: Practice 6 integration tests
+
+on:
+  push:
+    branches: ['practice-6-*']
+  pull_request:
+    paths:
+      - 'services/**'
+      - '.github/workflows/practice-6-integration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: services/**/pom.xml
+      - name: First Maven verify
+        id: first
+        run: mvn -B -fae -f services/pom.xml -Pintegration-tests verify
+      - name: Upload first Failsafe reports
+        if: always() && steps.first.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: failsafe-first
+          path: services/**/target/failsafe-reports/
+      - name: Second Maven verify on the same runner
+        if: always() && (steps.first.outcome == 'success' || steps.first.outcome == 'failure')
+        id: second
+        run: mvn -B -fae -f services/pom.xml -Pintegration-tests verify
+      - name: Upload second Failsafe reports
+        if: always() && steps.second.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: failsafe-second
+          path: services/**/target/failsafe-reports/
