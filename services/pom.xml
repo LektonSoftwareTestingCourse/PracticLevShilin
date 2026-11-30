@@ -38,6 +38,10 @@
     <profiles>
         <profile>
             <id>integration-tests</id>
+            <properties>
+                <!-- Keep the 1.x modules compatible with newer Docker Engine API minimums. -->
+                <testcontainers.version>1.21.4</testcontainers.version>
+            </properties>
             <modules>
                 <module>common</module>
                 <module>card-management</module>
